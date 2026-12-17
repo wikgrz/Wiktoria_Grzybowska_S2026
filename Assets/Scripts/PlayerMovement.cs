@@ -5,17 +5,19 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
 
-    public SpriteRenderer sprite;
+    private SpriteRenderer sprite;
     private Rigidbody2D rb;
 
     [SerializeField] private float speed;
     [SerializeField] private float jumpSpeed;
     private bool grounded;
+    //public bool canMove = true;
     
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>(); //tworzy referencje rb z obiektu
+        sprite = rb.GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -44,4 +46,7 @@ public class PlayerMovement : MonoBehaviour
             grounded = true; //postac dotyka podlogi
         }
     }
+
+    
+    
 }
